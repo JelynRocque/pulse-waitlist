@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sign a document · Pulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Raleway:wght@400;500;600;700&display=swap">
+<link rel="icon" href="/apple-touch-icon.png">
+<!--
+  Pulse e-signature. Private: each signer's link carries their own token (?t=...), made by the founder from her admin page.
+  The signer reads the document, agrees to sign electronically, types their name and draws a signature. The esign Edge
+  Function records it with an audit trail (time, IP address, device, the document's SHA-256) and returns the signed PDF.
+-->
+<link rel="stylesheet" href="/sign/sign.css">
+</head>
+<body>
+<main>
+  <header class="top"><span class="wordmark">Pulse</span><span class="pill">Private · signature</span></header>
+
+  <section class="screen on" id="s-loading"><p class="muted">Opening your document…</p></section>
+
+  <section class="screen" id="s-gate">
+    <h1>This link doesn't work</h1>
+    <p id="gate-why">This page is for signing documents from Pulse. Each person gets their own private link.</p>
+    <p class="muted">If you were expecting to sign something, reply to the message your link came in and ask for a new one.</p>
+  </section>
+
+  <section class="screen" id="s-review">
+    <p class="kicker" id="who"></p>
+    <h1 id="doc-title"></h1>
+    <ul class="signers" id="signers"></ul>
+    <article class="doc" id="doc-body"></article>
+    <div class="sign-card">
+      <h2>Sign</h2>
+      <div class="notice">
+        <p><strong>Signing electronically.</strong> By ticking the box below you agree to use an electronic signature and to receive this document and your signed copy electronically. Your electronic signature has the same effect as a handwritten one.</p>
+        <p>You'll get a PDF of the signed document as soon as you sign, and you can download it again from this link. If you'd rather sign on paper, don't sign here: reply to the message this link came in and ask for a paper copy. You can do that at any time before you sign, and it costs nothing.</p>
+        <p>To sign you need a web browser with a touchscreen, mouse or trackpad, and a way to open PDFs.</p>
+        <p class="muted">Pulse records when you opened and signed this document, the name you type, your signature, your IP address and your device type, and keeps them with the signed copy as an audit trail.</p>
+      </div>
+      <label class="check"><input type="checkbox" id="consent"> <span>I've read the document above and agree to sign it electronically.</span></label>
+      <label class="lbl" for="typed">Type your full name</label>
+      <input type="text" id="typed" autocomplete="name" maxlength="120">
+      <label class="lbl">Draw your signature</label>
+      <div class="pad-wrap"><canvas id="pad" aria-label="Signature pad: draw your signature with your finger, mouse or trackpad"></canvas><span class="pad-hint" id="pad-hint">Sign here</span></div>
+      <div class="pad-tools"><button class="link" type="button" id="clear">Clear</button></div>
+      <p class="err" id="sign-err" hidden></p>
+      <button class="btn" type="button" id="sign" disabled>Sign document</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-done">
+    <p class="kicker">Signed</p>
+    <h1 id="done-title">Thank you</h1>
+    <p id="done-msg"></p>
+    <button class="btn" type="button" id="download">Download signed PDF</button>
+    <p class="err" id="done-err" hidden></p>
+    <p class="muted">Keep this link if you want to download your copy again later.</p>
+  </section>
+
+  <footer class="foot">Pulse Cosmetic Solutions LLC · <a href="/privacy/">Privacy</a></footer>
+</main>
+<script src="/sign/sign.js"></script>
+</body>
+</html>
