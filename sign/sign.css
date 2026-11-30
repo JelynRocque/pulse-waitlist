@@ -1,0 +1,50 @@
+/* Pulse e-signature (/sign/). Same palette and type as the web test. */
+:root {
+  --warm-white: #FFFBF7; --paper: #FFF3E8; --espresso: #261000; --espresso-soft: #5B4436; --line: #E7D6C8;
+  --brick: #882E1A; --gold: #E4A524; --ok: #2F6B3A; --bad: #96262C;
+  --display: "Gilda Display", "Didot", Georgia, serif;
+  --body: "Raleway", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--warm-white); color: var(--espresso); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+main { max-width: 680px; margin: 0 auto; padding: 20px 20px 40px; }
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 22px; }
+.wordmark { font-family: var(--display); letter-spacing: .28em; font-size: 14px; text-transform: uppercase; }
+.pill { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brick); border: 1px solid var(--brick); border-radius: 999px; padding: 4px 10px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.15; margin: 0 0 12px; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0 0 10px; }
+p, li { line-height: 1.55; font-size: 16px; margin: 0 0 12px; }
+.muted { color: var(--espresso-soft); font-size: 14px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brick); margin-bottom: 6px; }
+.screen { display: none; } .screen.on { display: block; }
+
+.signers { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.signers li { font-size: 13px; margin: 0; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+.signers li.done { border-color: var(--ok); color: var(--ok); }
+.signers li.you { font-weight: 700; }
+
+.doc { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px; margin-bottom: 22px; }
+.doc h1 { font-size: 24px; } .doc h2 { font-size: 19px; margin-top: 18px; } .doc h3 { font-size: 16px; margin: 16px 0 6px; }
+.doc p, .doc li { font-size: 15.5px; }
+.doc ul, .doc ol { padding-left: 22px; margin: 0 0 12px; }
+.doc li { margin-bottom: 6px; }
+
+.sign-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.notice { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 4px 0 14px; }
+.notice p { font-size: 14px; margin-bottom: 8px; } .notice p:last-child { margin-bottom: 0; }
+.check { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 18px; font-size: 15px; line-height: 1.5; }
+.check input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--brick); }
+.lbl { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; margin: 0 0 6px; }
+input[type=text] { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border: 1.2px solid var(--espresso); border-radius: 12px; background: #fff; margin-bottom: 16px; }
+.pad-wrap { position: relative; border: 1.2px dashed var(--espresso-soft); border-radius: 12px; background: #fffdfb; height: 170px; touch-action: none; }
+.pad-wrap canvas { width: 100%; height: 100%; display: block; border-radius: 12px; cursor: crosshair; touch-action: none; }
+.pad-hint { position: absolute; left: 16px; bottom: 14px; font-size: 13px; color: var(--espresso-soft); pointer-events: none; }
+.pad-wrap::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 38px; border-bottom: 1px solid var(--line); pointer-events: none; }
+.pad-tools { display: flex; justify-content: flex-end; margin: 6px 0 14px; }
+.link { font: inherit; font-size: 14px; font-weight: 600; color: var(--brick); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; }
+.btn { font: inherit; font-weight: 700; font-size: 16px; border: 0; border-radius: 999px; padding: 15px 22px; cursor: pointer; background: linear-gradient(90deg, var(--brick), var(--gold)); color: #fff; width: 100%; margin: 6px 0 14px; }
+.btn[disabled] { opacity: .45; cursor: default; }
+.err { color: var(--bad); font-size: 14px; margin: 8px 0; }
+.foot { margin-top: 36px; font-size: 12px; color: var(--espresso-soft); text-align: center; }
+.foot a { color: inherit; }
